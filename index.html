@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Küpçare</title>
+<meta name="claude:search" content="Küpçare, her türlü zeka küpü için Türkçe çözüm rehberi: 2×2'den 12×12'ye küpler, Pyraminx, Skewb, Megaminx, Kilominx, Ivy, Dino ve ayna, Axis, Ghost, Void gibi şekil değiştiren küpler. Ziyaretçi bulmacasını arar ya da birkaç soruyla tanır, adım adım algoritmaları kopyalar, notasyonu öğrenir ve 3×3 ile 12×12 için gömülü 3D çözücüleri kullanır. Mavi zemin üzerinde renkli küp çizimleriyle bir rehber sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a1022);--ink:light-dark(#111726,#eef1f8);--mut:light-dark(#545d72,#a6aec4);
+  --line:light-dark(#e2e6ef,#232c47);--card:light-dark(#f3f5fa,#111a31);--card2:light-dark(#ffffff,#0e1630);
+  --blue:light-dark(#1747d4,#0f2c8c);--blue2:light-dark(#0f35a8,#0a1f66);--yel:#ffd21f;--red:#e5372c;--org:#ff7a1a;--grn:#1fa75a;
+  --code:light-dark(#0f1a3d,#dfe6ff);--codebg:light-dark(#eef2ff,#16214a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 12px}
+button,input{font:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:6px}
+
+/* üst şerit */
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:#fff}
+header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+header nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+header nav a:hover{background:rgba(255,255,255,.14)}
+
+/* kahraman */
+.hero{background:var(--blue);color:#fff;padding-top:clamp(16px,3vw,40px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.01em}
+.hero p.lead{font-size:18px;max-width:34em;color:#dfe7ff;margin:18px 0 22px}
+.searchbox{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;max-width:560px;box-shadow:0 10px 30px rgba(0,0,30,.25)}
+.searchbox input{flex:1;border:0;outline:0;font-size:17px;padding:10px 12px;border-radius:12px;color:#111726;background:#fff;min-height:44px}
+.searchbox button{border:0;background:var(--yel);color:#111726;font-weight:700;padding:0 18px;border-radius:12px;min-height:44px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;text-decoration:none;font-size:15px;font-weight:500;border:1px solid rgba(255,255,255,.22)}
+.chip:hover{background:rgba(255,255,255,.24)}
+.chip.y{background:var(--yel);color:#111726;border-color:var(--yel)}
+.heroart svg{width:100%;height:auto;display:block}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;color:#dfe7ff;font-size:14px}
+.stats b{display:block;font-size:30px;color:#fff;line-height:1.1}
+
+/* bulucu */
+#bul{background:var(--yel);color:#111726}
+#bul .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,56px);align-items:start}
+#bul p{color:#3a3320}
+.wiz{background:#fff;border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 12px 36px rgba(80,60,0,.18);color:#111726}
+.wiz .crumb{font-size:14px;color:#6b6450;margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wiz .crumb button{background:none;border:0;padding:4px 0;color:#1747d4;cursor:pointer;text-decoration:underline;min-height:32px}
+.wiz h3{margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#f5f6fa;border:2px solid transparent;border-radius:14px;padding:10px 12px;min-height:64px;cursor:pointer;color:#111726}
+.opt:hover{border-color:#1747d4;background:#fff}
+.opt svg{flex:none;width:46px;height:46px}
+.res{display:grid;gap:10px}
+.res a{display:flex;align-items:center;gap:14px;background:#f5f6fa;border-radius:14px;padding:10px 14px;text-decoration:none;font-weight:600}
+.res a:hover{background:#e8edff}
+.res a svg{flex:none;width:56px;height:56px}
+.res small{display:block;font-weight:400;color:#545d72}
+
+/* katalog */
+.secthead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.secthead p{color:var(--mut);max-width:40em;margin:8px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:transform .15s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .ic{height:110px;display:flex;align-items:center;justify-content:center}
+.card .ic svg{height:100%;width:auto}
+.card b{font-size:19px}
+.card small{color:var(--mut);font-size:14px;line-height:1.35}
+.lvl{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mut)}
+.lvl i{width:16px;height:6px;border-radius:3px;background:var(--line)}
+.lvl i.on{background:var(--red)}
+.soon{display:inline-block;font-size:13px;background:var(--line);border-radius:6px;padding:1px 8px;color:var(--mut)}
+#count{color:var(--mut);font-size:15px}
+.empty{padding:24px;border-radius:16px;background:var(--card);color:var(--mut)}
+
+/* rehber */
+#rehber{display:none}
+body.guide #rehber{display:block}
+body.guide .home{display:none}
+.ghead{background:var(--blue);color:#fff}
+.ghead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center}
+.ghead .back{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-weight:500;margin-bottom:10px;opacity:.9}
+.ghead h2{font-size:clamp(34px,5vw,52px)}
+.ghead p{color:#dfe7ff;font-size:18px;max-width:38em;margin-top:14px}
+.ghead .gart{display:flex;justify-content:center}
+.ghead .gart svg{width:min(260px,100%);height:auto}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.meta span{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;font-size:14px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
+.toc a{flex:none;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--card);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.steps{display:grid;gap:18px;counter-reset:st}
+.step{background:var(--card);border-radius:22px;padding:clamp(16px,2.6vw,28px);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 18px}
+.step .no{counter-increment:st;width:48px;height:48px;border-radius:14px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.step .no::before{content:counter(st)}
+.step h3{margin:8px 0 10px}
+.step .body{grid-column:2}
+.step p{max-width:70ch}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.step .body{grid-column:1}}
+.alg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;background:var(--codebg);border-radius:14px;padding:10px 12px}
+.alg code{font:600 17px/1.4 "Rubik",ui-monospace,monospace;color:var(--code);letter-spacing:.02em;word-spacing:.18em}
+.alg .nm{font-weight:800;color:var(--card2);background:var(--blue);border-radius:8px;padding:2px 9px;font-size:15px}
+.alg span.note{flex-basis:100%;font-size:14.5px;color:var(--mut)}
+.cp{margin-left:auto;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;min-height:36px;padding:4px 12px;cursor:pointer;font-size:14px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:8px}
+.case{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.case svg{width:150px;height:auto;align-self:center}
+.case b{font-size:16px}
+.case p{font-size:15px;margin:0;color:var(--mut)}
+.case .alg{margin:6px 0 0}
+.tip{border-left:4px solid var(--yel);padding:8px 14px;background:var(--card2);border-radius:0 12px 12px 0;margin:10px 0;font-size:15.5px}
+.related{display:flex;gap:10px;flex-wrap:wrap}
+.related a{background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.related a svg{width:30px;height:30px}
+
+/* notasyon */
+#notasyon{background:var(--card)}
+.ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.nbox{background:var(--card2);border-radius:20px;padding:20px}
+.nbox h3{margin-bottom:10px}
+.mv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:baseline}
+.mv code{font:700 17px/1.3 Rubik,monospace;color:var(--code);background:var(--codebg);padding:2px 8px;border-radius:8px;text-align:center}
+.mv span{font-size:15px}
+.nart{display:flex;justify-content:center;margin:4px 0 12px}
+.nart svg{width:200px;height:auto}
+
+/* çözücüler */
+#cozuculer{background:var(--blue2);color:#fff}
+#cozuculer .secthead p{color:#cfd9ff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--yel);color:#111726;border-color:var(--yel)}
+.frame{background:#0b1020;border-radius:20px;overflow:hidden;height:min(78vh,720px);min-height:460px;display:flex;align-items:center;justify-content:center}
+.frame iframe{border:0;width:100%;height:100%}
+.frame .ph{text-align:center;padding:24px;color:#cfd9ff;max-width:34em}
+.frame .ph button{margin-top:14px;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--yel);color:#111726;font-weight:700;cursor:pointer}
+.note2{color:#cfd9ff;font-size:14.5px;margin-top:12px}
+
+/* yöntem */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.mstep{border-top:4px solid var(--blue);padding-top:14px}
+.mstep b{display:block;font-size:19px;margin-bottom:6px}
+.mstep p{color:var(--mut);font-size:15.5px}
+footer{background:#0b1020;color:#c4cbe0;font-size:14.5px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,#bul .wrap,.ghead .wrap{grid-template-columns:minmax(0,1fr)}.ghead .gart{display:none}.heroart{max-width:560px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Küpçare ana sayfa"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 31 10v14L17 32 3 24V10z" fill="#111726"/><path d="M17 3.5 29.5 10.7 17 17.9 4.5 10.7z" fill="#fff"/><path d="M4.5 12.2 16.2 19v11.6L4.5 23.7z" fill="#e5372c"/><path d="M17.8 19 29.5 12.2v11.5L17.8 30.6z" fill="#ffd21f"/></svg>Küpçare</a>
+    <nav class="scroll" aria-label="Bölümler">
+      <a href="#katalog">Bulmacalar</a><a href="#bul">Küpünü bul</a><a href="#notasyon">Notasyon</a><a href="#cozuculer">Çözücüler</a><a href="#yontem">Listede yoksa</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero band home" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Elindeki küp ne olursa olsun, çözümü burada.</h1>
+      <p class="lead">2×2'den 12×12'ye, Pyraminx'ten Megaminx'e, ayna küpten Ivy'ye kadar 22 bulmaca için Türkçe, adım adım rehber. Her algoritma, anlatılan tutuşla bilgisayar benzetiminde denendi.</p>
+      <form class="searchbox" id="sform" role="search">
+        <input id="q" type="search" placeholder="Bulmacanın adını yazın: megaminx, piramit, ayna…" aria-label="Bulmaca ara" autocomplete="off">
+        <button type="submit">Ara</button>
+      </form>
+      <div class="chips">
+        <a class="chip" href="#3x3">3×3</a><a class="chip" href="#4x4">4×4</a><a class="chip" href="#pyraminx">Pyraminx</a><a class="chip" href="#megaminx">Megaminx</a><a class="chip" href="#skewb">Skewb</a><a class="chip y" href="#bul">Adını bilmiyorum</a>
+      </div>
+      <div class="stats"><div><b>22</b>bulmaca</div><div><b>2</b>gömülü 3D çözücü</div><div><b>0</b>reklam, üyelik</div></div>
+    </div>
+    <div class="heroart" id="heroart" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="bul" class="band home" aria-labelledby="bulh">
+  <div class="wrap">
+    <div>
+      <h2 id="bulh">Elindekinin adını bilmiyor musunuz?</h2>
+      <p style="margin-top:14px;font-size:17.5px">Birkaç soruya bakarak cevap verin; size uyan rehberi gösterelim. Garip görünen bulmacaların çoğu aslında bildik bir küpün kılık değiştirmiş hâlidir.</p>
+    </div>
+    <div class="wiz" id="wiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="katalog" class="band home" aria-labelledby="kath">
+  <div class="wrap">
+    <div class="secthead">
+      <div><h2 id="kath">Bütün bulmacalar</h2><p>Bir karta dokunun, rehber açılsın. Zorluk çubukları ilk kez çözen birine göredir.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Aile filtresi">
+        <button data-f="all" aria-pressed="true">Hepsi</button><button data-f="nxn" aria-pressed="false">N×N küpler</button><button data-f="diger" aria-pressed="false">Farklı mekanizmalar</button><button data-f="sekil" aria-pressed="false">Şekil değiştirenler</button>
+      </div>
+    </div>
+    <p id="count"></p>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<section id="notasyon" class="band home" aria-labelledby="noth">
+  <div class="wrap">
+    <div class="secthead"><div><h2 id="noth">Notasyon: harfler ne demek?</h2><p>Algoritmalar harflerle yazılır. Her harf bir katmanı, yanındaki işaret yönünü söyler. Bütün rehberler bu sayfadaki anlamları kullanır.</p></div></div>
+    <div class="ncols">
+      <div class="nbox">
+        <h3>Küpler (2×2 … 12×12)</h3>
+        <div class="nart" id="nart"></div>
+        <div class="mv">
+          <code>R L U D F B</code><span>Sağ, sol, üst, alt, ön, arka yüz. O yüze karşıdan bakarken <b>saat yönünde çeyrek tur</b>.</span>
+          <code>R'</code><span>Kesme işareti: saat yönünün tersine çeyrek tur.</span>
+          <code>R2</code><span>Yarım tur (yön fark etmez).</span>
+          <code>Uw  Rw</code><span>O yüz ve hemen altındaki iç katman birlikte (iki katman).</span>
+          <code>3Uw</code><span>Üstten üç katman birlikte (6×6 ve üstü).</span>
+          <code>r  l</code><span>Bu sitede: <b>yalnızca ikinci katman</b> (dıştan bir içerideki dilim), R ya da L yönünde. <code style="font-size:14px">3r</code> = yalnızca üçüncü katman.</span>
+          <code>M E S</code><span>3×3'ün orta katmanları: M, L yönünde; E, D yönünde; S, F yönünde döner.</span>
+          <code>x y z</code><span>Bütün küpü elinizde çevirin: x, R yönünde; y, U yönünde; z, F yönünde.</span>
+        </div>
+      </div>
+      <div class="nbox">
+        <h3>Pyraminx</h3>
+        <div class="mv">
+          <code>U L R B</code><span>Ön yüz size bakar, bir köşe yukarıdadır. Üst, sol-ön, sağ-ön ve arka köşe. Büyük harf köşeyi <b>ve altındaki katmanı</b> döndürür.</span>
+          <code>u l r b</code><span>Küçük harf yalnızca en uçtaki küçük üçgeni döndürür.</span>
+          <code>R / R'</code><span>O köşeye dışarıdan bakarken saat yönünde / tersine <b>1/3 tur</b>.</span>
+        </div>
+        <h3 style="margin-top:20px">Skewb (bu sitedeki adlar)</h3>
+        <div class="mv">
+          <code>R</code><span>Sağ-ön-üst köşenin çevresindeki yarım, köşeye dışarıdan bakarken saat yönünde 1/3 tur.</span>
+          <code>L</code><span>Sol-ön-üst köşe için aynısı.</span>
+          <code>y</code><span>Bütün bulmacayı üstten bakınca saat yönünde 90° çevirin (alt yüz altta kalır).</span>
+        </div>
+      </div>
+      <div class="nbox">
+        <h3>Megaminx ve Kilominx</h3>
+        <div class="mv">
+          <code>U</code><span>Üst yüz.</span>
+          <code>F</code><span>Size bakan ön yüz.</span>
+          <code>R  L</code><span>Üst ve ön yüze komşu olan sağ ve sol yüz.</span>
+          <code>BR  BL</code><span>Üst yüze komşu arka-sağ ve arka-sol yüz.</span>
+          <code>DR</code><span>Ön ve sağ yüzün altında, ikisine de komşu yüz.</span>
+          <code>U  U2</code><span>Saat yönünde 1/5 tur (72°) ve 2/5 tur (144°). <code style="font-size:14px">U2'</code> ters yönde 2/5 tur.</span>
+        </div>
+        <h3 style="margin-top:20px">Ivy ve Dino</h3>
+        <div class="mv"><code>A B</code><span>Dönen iki köşenin adı. Her hamle köşeye dışarıdan bakarken saat yönünde 1/3 turdur.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cozuculer" class="band home" aria-labelledby="cozh">
+  <div class="wrap">
+    <div class="secthead"><div><h2 id="cozh">Sanal küpte çözdürün</h2><p>Küpü fareyle döndürün, katmanları elle çevirin ya da karıştırın; Çöz düğmesi o anki hâli gerçek bir algoritmayla çözer. 3×3 çözücü en kısa yolu arar, 12×12 çözücü indirgeme yöntemini kullanır.</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Çözücü seç">
+      <button role="tab" id="t3" aria-selected="true" aria-controls="frame" data-src="cozucu-3x3.html">3×3 · en kısa çözüm</button>
+      <button role="tab" id="t12" aria-selected="false" aria-controls="frame" data-src="cozucu-12x12.html">12×12 · indirgeme</button>
+    </div>
+    <div class="frame" id="frame" role="tabpanel">
+      <div class="ph"><p>3D çözücü ayrı bir sayfa olarak burada açılır. 3D kütüphanesi internetten yüklenir.</p><button id="loadSolver">Çözücüyü aç</button></div>
+    </div>
+    <p class="note2">Çözücüler kendi sanal küplerini çözer. Gerçek küpünüzün renklerini tek tek girme özelliği henüz yok; durumu sanal küpte elle kurabilirsiniz.</p>
+  </div>
+</section>
+
+<section id="yontem" class="band home" aria-labelledby="yonh">
+  <div class="wrap">
+    <div class="secthead"><div><h2 id="yonh">Listede yoksa: her bulmacada işe yarayan yöntem</h2><p>Dünyada binlerce bulmaca var, ama hepsi aynı birkaç fikirle çözülür. Elinizdekini hiçbir rehber anlatmıyorsa sırayla şunları deneyin.</p></div></div>
+    <div class="mgrid">
+      <div class="mstep"><b>1. Parçaları tanıyın</b><p>Bir hamle yapıp neyin hareket ettiğine bakın. Kaç tür parça var: köşe, kenar, merkez, uç? Aynı türden parçalar yalnızca birbirinin yerine geçebilir.</p></div>
+      <div class="mstep"><b>2. Bildiğinize benzetin</b><p>Şekli tuhaf ama 3×3 gibi dönüyorsa 3×3'tür: rengi değil şekli eşleştirin. Çok katmanlı her küp, merkezler ve kenarlar toplandıktan sonra 3×3'e dönüşür.</p></div>
+      <div class="mstep"><b>3. Katman katman ilerleyin</b><p>Önce bir yüzü bitirin, sonra bir sonraki katmanı. Her adımda bozmayacağınız bölge büyür; son parçalara kadar yalnızca serbest kısmı kullanırsınız.</p></div>
+      <div class="mstep"><b>4. Komütatör: A B A' B'</b><p>A ve B hamleleri yalnızca tek bir parçada çakışıyorsa, A B A' B' geri kalan her şeyi yerine koyar ve yalnızca üç parçayı döndürür. Ivy'de iki köşe, Dino'da iki komşu köşe, Megaminx'te R ile L bu işi görür.</p></div>
+      <div class="mstep"><b>5. Eşlenik: X A X'</b><p>Döngü yanlış parçalara denk geliyorsa önce X ile hedef parçaları döngünün yerine getirin, A'yı yapın, sonra X'i geri alın. Hiçbir şey bozulmaz.</p></div>
+      <div class="mstep"><b>6. Parite</b><p>Sonda iki parçanın yer değiştirmesi kalırsa üçlü döngüler yetmez. Büyük küplerde ve Void küpte tek bir iç katmanın çeyrek turu bu durumu değiştirir; ilgili rehberde algoritması var.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rehber" aria-live="polite"></section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b style="color:#fff;font-size:18px">Küpçare</b><br>Herkes için ücretsiz küp çözüm rehberi.</div>
+    <div style="max-width:40em">Algoritmalar, rehberde anlatılan tutuşla bilgisayar benzetiminde denendi. Çizimlerdeki renkler örnektir; kendi küpünüzün renklerini kullanın. Square-1 ve Clock rehberleri henüz hazır değil.</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const C={W:'#f4f6fb',Y:'#ffd21f',R:'#e5372c',O:'#ff7a1a',B:'#2563ff',G:'#1fb05a',K:'#14161c',S:'#c9ced8',P:'#a7aebb'};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+const pt=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const shrink=(poly,k)=>{const c=poly.reduce((s,p)=>[s[0]+p[0]/poly.length,s[1]+p[1]/poly.length],[0,0]);return poly.map(p=>lerp(c,p,k));};
+
+/* ---------- çizimler ---------- */
+// izometrik küp: cx,cy üst köşe; s kenar; yüz renkleri: {t,l,r} (tek renk ya da dizi); tip: grid|skewb|dino|ivy|void|mirror|axis|sq1
+function cube(o){const {x=0,y=0,s=100,n=3,t='W',l='G',r='R',kind='grid'}=o;
+  const c30=Math.cos(Math.PI/6)*s, h=s/2;
+  const P=(a,b,c)=>[x+(a-c)*c30, y+s+(a+c)*h-b*s];      // a: sağa, c: sola, b: yukarı
+  const faces=[{f:(u,v)=>P(u,1,v),col:t,k:1},{f:(u,v)=>P(u,1-v,1),col:l,k:.8},{f:(u,v)=>P(1,1-v,1-u),col:r,k:.62}];
+  let g=`<ellipse cx="${x}" cy="${y+2.05*s}" rx="${1.05*c30}" ry="${.2*s}" fill="#000" opacity=".22"/>`;
+  g+=`<polygon points="${pt([P(0,1,0),P(1,1,0),P(1,0,0),P(1,0,1),P(0,0,1),P(0,1,1)])}" fill="${C.K}" stroke="${C.K}" stroke-width="${s*.04}" stroke-linejoin="round"/>`;
+  faces.forEach((F,fi)=>{ const cols=Array.isArray(F.col)?F.col:null; const base=c=>shade(C[c]||c,F.k);
+    const cell=(poly,c)=>`<polygon points="${pt(shrink(poly,.86))}" fill="${base(c)}" stroke="${base(c)}" stroke-width="${s*.018}" stroke-linejoin="round"/>`;
+    const fc=cols?cols[0]:F.col;
+    if(kind==='grid'||kind==='void'||kind==='mirror'){
+      const cuts = kind==='mirror' ? [0,.24,.62,1] : Array.from({length:n+1},(_,i)=>i/n);
+      for(let i=0;i<cuts.length-1;i++) for(let j=0;j<cuts.length-1;j++){
+        if(kind==='void'&&i===1&&j===1){ g+=`<polygon points="${pt(shrink([F.f(cuts[i],cuts[j]),F.f(cuts[i+1],cuts[j]),F.f(cuts[i+1],cuts[j+1]),F.f(cuts[i],cuts[j+1])],.8))}" fill="#05060a"/>`; continue; }
+        const c=cols?cols[(j*(cuts.length-1)+i)%cols.length]:fc;
+        g+=cell([F.f(cuts[i],cuts[j]),F.f(cuts[i+1],cuts[j]),F.f(cuts[i+1],cuts[j+1]),F.f(cuts[i],cuts[j+1])],c); }
+    } else if(kind==='skewb'){
+      const m=[F.f(.5,0),F.f(1,.5),F.f(.5,1),F.f(0,.5)];
+      g+=cell(m,fc); const cs=[[F.f(0,0),m[0],m[3]],[F.f(1,0),m[1],m[0]],[F.f(1,1),m[2],m[1]],[F.f(0,1),m[3],m[2]]];
+      cs.forEach((q,i)=>g+=cell(q,cols?cols[(i+1)%cols.length]:fc));
+    } else if(kind==='dino'){
+      const ce=F.f(.5,.5); const cs=[[F.f(0,0),F.f(1,0),ce],[F.f(1,0),F.f(1,1),ce],[F.f(1,1),F.f(0,1),ce],[F.f(0,1),F.f(0,0),ce]];
+      cs.forEach((q,i)=>g+=cell(q,cols?cols[i%cols.length]:fc));
+    } else if(kind==='ivy'){
+      const A=F.f(0,0),Bp=F.f(1,1),q1=F.f(.5,.05),q2=F.f(.95,.5),q3=F.f(.5,.95),q4=F.f(.05,.5);
+      g+=cell([F.f(0,0),F.f(1,0),F.f(1,1),F.f(0,1)],cols?cols[1]:fc);
+      const leaf=`M${pt([A])} Q${pt([F.f(.95,.05)])} ${pt([Bp])} Q${pt([F.f(.05,.95)])} ${pt([A])}Z`;
+      g+=`<path d="${leaf}" fill="${base(cols?cols[0]:fc)}" stroke="${C.K}" stroke-width="${s*.035}"/>`;
+    } else if(kind==='axis'||kind==='ghost'){
+      const lines=fi===0?[[.18,0,.72,1],[0,.55,1,.2],[.55,0,.92,1],[0,.9,1,.62]]:fi===1?[[.3,0,.1,1],[.75,0,.6,1],[0,.35,1,.5],[0,.72,1,.86]]:[[.2,0,.45,1],[.7,0,.88,1],[0,.25,1,.12],[0,.7,1,.58]];
+      g+=`<polygon points="${pt(shrink([F.f(0,0),F.f(1,0),F.f(1,1),F.f(0,1)],.97))}" fill="${base(fc)}"/>`;
+      lines.forEach(L=>g+=`<line x1="${F.f(L[0],L[1])[0]}" y1="${F.f(L[0],L[1])[1]}" x2="${F.f(L[2],L[3])[0]}" y2="${F.f(L[2],L[3])[1]}" stroke="${C.K}" stroke-width="${s*.035}"/>`);
+    } else if(kind==='sq1'){
+      if(fi===0){ const ce=F.f(.5,.5); const ring=[[0,0],[.37,0],[.63,0],[1,0],[1,.37],[1,.63],[1,1],[.63,1],[.37,1],[0,1],[0,.63],[0,.37]].map(p=>F.f(p[0],p[1]));
+        for(let i=0;i<12;i++){ const a=ring[i],b=ring[(i+1)%12]; g+=cell([ce,a,b],[t,'Y'][i%2]); } }
+      else { const cuts=[0,.37,.63,1]; for(let j=0;j<3;j++){ const rows=j===1?[[0,.5],[.5,1]]:[[0,.37],[.37,.63],[.63,1]]; rows.forEach(rw=>g+=cell([F.f(rw[0],cuts[j]),F.f(rw[1],cuts[j]),F.f(rw[1],cuts[j+1]),F.f(rw[0],cuts[j+1])],fc)); } }
+    }
+  });
+  return g;}
+// pyraminx: tepe (x,y), kenar s; ön yüz + sağ yüz; n: alt bölüm
+function pyra(o){const {x=0,y=0,s=100,f='G',r='B',n=3,tips=true}=o;
+  const A=[x,y],L=[x-s*.55,y+s*.9],R=[x+s*.55,y+s*.9],Q=[x+s*.78,y+s*.62];
+  let g=`<ellipse cx="${x+s*.1}" cy="${y+s*.98}" rx="${s*.78}" ry="${s*.1}" fill="#000" opacity=".22"/>`;
+  g+=`<polygon points="${pt([A,L,R,Q])}" fill="${C.K}" stroke="${C.K}" stroke-width="${s*.05}" stroke-linejoin="round"/>`;
+  const face=(a,b,c,col,k)=>{ const P=(i,j)=>[a[0]+(b[0]-a[0])*i/n+(c[0]-a[0])*j/n,a[1]+(b[1]-a[1])*i/n+(c[1]-a[1])*j/n]; let h='';
+    const cl=shade(C[col]||col,k);
+    for(let i=0;i<n;i++) for(let j=0;i+j<n;j++){ h+=`<polygon points="${pt(shrink([P(i,j),P(i+1,j),P(i,j+1)],.8))}" fill="${cl}" stroke="${cl}" stroke-width="${s*.012}" stroke-linejoin="round"/>`;
+      if(i+j<n-1) h+=`<polygon points="${pt(shrink([P(i+1,j),P(i,j+1),P(i+1,j+1)],.8))}" fill="${cl}" stroke="${cl}" stroke-width="${s*.012}" stroke-linejoin="round"/>`; } return h; };
+  g+=face(A,L,R,f,1)+face(A,R,Q,r,.62); return g;}
+// megaminx: merkez (x,y), yarıçap s; kilo: yalnız köşeler
+function mega(o){const {x=0,y=0,s=100,cols=['W','R','G','B','Y','O'],kilo=false}=o;
+  const ang=k=>-Math.PI/2+k*2*Math.PI/5; const r0=s*.5;
+  const P0=[0,1,2,3,4].map(k=>[x+r0*Math.cos(ang(k)),y+r0*Math.sin(ang(k))]);
+  const O=[0,1,2,3,4].map(k=>[x+s*.86*Math.cos(ang(k)),y+s*.86*Math.sin(ang(k))]);
+  const Mi=[0,1,2,3,4].map(k=>[x+s*1.0*Math.cos(ang(k)+Math.PI/5),y+s*1.0*Math.sin(ang(k)+Math.PI/5)]);
+  let g=`<ellipse cx="${x}" cy="${y+s*1.08}" rx="${s*.85}" ry="${s*.14}" fill="#000" opacity=".22"/>`;
+  const outline=[]; for(let k=0;k<5;k++){ outline.push(O[k],Mi[k]); }
+  g+=`<polygon points="${pt(outline)}" fill="${C.K}" stroke="${C.K}" stroke-width="${s*.06}" stroke-linejoin="round"/>`;
+  const st=(poly,c,k)=>{const cl=shade(C[c]||c,k);return `<polygon points="${pt(shrink(poly,.84))}" fill="${cl}" stroke="${cl}" stroke-width="${s*.014}" stroke-linejoin="round"/>`;};
+  for(let k=0;k<5;k++){ const a=P0[k],b=P0[(k+1)%5],ob=O[(k+1)%5],m=Mi[k],oa=O[k];
+    const face=[a,b,ob,m,oa]; const col=cols[(k+1)%cols.length], kk=[.86,.7,.55,.6,.78][k];
+    if(kilo){ const c=face.reduce((s,p)=>[s[0]+p[0]/5,s[1]+p[1]/5],[0,0]); for(let i=0;i<5;i++){ const p=face[i],pn=face[(i+1)%5],pp=face[(i+4)%5]; g+=st([p,lerp(p,pn,.5),c,lerp(p,pp,.5)],col,kk);} }
+    else { const c=face.reduce((s,p)=>[s[0]+p[0]/5,s[1]+p[1]/5],[0,0]); const inner=face.map(p=>lerp(c,p,.42)); g+=st(inner,col,kk);
+      for(let i=0;i<5;i++){ const p=face[i],pn=face[(i+1)%5],pp=face[(i+4)%5]; g+=st([p,lerp(p,pn,.3),inner[i],lerp(p,pp,.3)],col,kk); g+=st([lerp(p,pn,.3),lerp(p,pn,.7),inner[(i+1)%5],inner[i]],col,kk);} } }
+  const c0=cols[0]; const inner=P0.map(p=>lerp([x,y],p,.42));
+  if(kilo){ for(let i=0;i<5;i++){ const p=P0[i],pn=P0[(i+1)%5],pp=P0[(i+4)%5]; g+=st([p,lerp(p,pn,.5),[x,y],lerp(p,pp,.5)],c0,1);} }
+  else { g+=st(inner,c0,1); for(let i=0;i<5;i++){ const p=P0[i],pn=P0[(i+1)%5],pp=P0[(i+4)%5]; g+=st([p,lerp(p,pn,.3),inner[i],lerp(p,pp,.3)],c0,1); g+=st([lerp(p,pn,.3),lerp(p,pn,.7),inner[(i+1)%5],inner[i]],c0,1);} }
+  return g;}
+function tetra(o){ // şekil değiştiren piramitler: 2 ya da 3 bölümlü, eğri kesikli
+  const {x=0,y=0,s=100,n=3}=o; return pyra({x,y,s,f:'G',r:'O',n}); }
+function icon(ic,size=120){ const k=ic.k; let body='',vb='0 0 120 120';
+  if(k==='cube') body=cube({x:60,y:8,s:44,n:ic.n||3,t:'W',l:ic.l||'G',r:ic.r||'R',kind:ic.kind||'grid'});
+  else if(k==='pyra') body=pyra({x:58,y:10,s:96,n:ic.n||3,f:ic.f||'G',r:ic.r||'B'});
+  else if(k==='mega') body=mega({x:60,y:56,s:50,kilo:ic.kilo});
+  return `<svg viewBox="${vb}" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`; }
+
+/* ---------- vaka diyagramları ---------- */
+const DC={y:'#ffd21f','.':'#b9bfcc','?':'#e6e8ee',r:'#e5372c',g:'#1fb05a',b:'#2563ff',o:'#ff7a1a',w:'#ffffff',k:'#1fb05a'};
+// 3x3 üst görünüm: u (9), f,b,l,r (3'er; f ve b soldan sağa, l ve r yukarıdan aşağı)
+function top3(sp){ const u=sp.u||'?????????', f=sp.f||'???', b=sp.b||'???', l=sp.l||'???', r=sp.r||'???';
+  let g=`<rect x="20" y="20" width="120" height="120" rx="10" fill="#14161c"/>`;
+  for(let i=0;i<9;i++){ const cx=i%3, cy=(i/3)|0; g+=`<rect x="${24+cx*39}" y="${24+cy*39}" width="35" height="35" rx="6" fill="${DC[u[i]]}"/>`; }
+  for(let i=0;i<3;i++){ g+=`<rect x="${24+i*39}" y="4" width="35" height="12" rx="4" fill="${DC[b[i]]}"/>`; g+=`<rect x="${24+i*39}" y="144" width="35" height="12" rx="4" fill="${DC[f[i]]}"/>`;
+    g+=`<rect x="4" y="${24+i*39}" width="12" height="35" rx="4" fill="${DC[l[i]]}"/>`; g+=`<rect x="144" y="${24+i*39}" width="12" height="35" rx="4" fill="${DC[r[i]]}"/>`; }
+  g+=`<text x="80" y="175" text-anchor="middle" font-size="12" fill="currentColor">ön</text>`;
+  return `<svg viewBox="0 0 160 180" role="img" aria-label="Üstten görünüş">${g}</svg>`; }
+// pyraminx üstten: v = [Fu01,Fu10,Lu01,Lu10,Ru01,Ru10] harfleri F/L/R
+function pyraTop(v){ const col={F:'#1fb05a',L:'#e5372c',R:'#2563ff'}; const cx=90,cy=88,rr=80;
+  const V=a=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)];
+  const Lv=V(210),Rv=V(330),Bv=V(90),Cc=[cx,cy];
+  const faces=[{n:'F',a:Cc,b:Lv,c:Rv,u10:v[1],u01:v[0]},{n:'L',a:Cc,b:Bv,c:Lv,u10:v[3],u01:v[2]},{n:'R',a:Cc,b:Rv,c:Bv,u10:v[5],u01:v[4]}];
+  let g=`<polygon points="${pt([Lv,Rv,Bv])}" fill="#14161c" stroke="#14161c" stroke-width="6" stroke-linejoin="round"/>`;
+  for(const F of faces){ const P=(i,j)=>[F.a[0]+(F.b[0]-F.a[0])*i/3+(F.c[0]-F.a[0])*j/3,F.a[1]+(F.b[1]-F.a[1])*i/3+(F.c[1]-F.a[1])*j/3];
+    const tri=(p,c)=>`<polygon points="${pt(shrink(p,.82))}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+    for(let i=0;i<3;i++) for(let j=0;i+j<3;j++){ let c='#c3c8d3'; if(i===0&&j===0) c=col[F.n]; else if(i===1&&j===0) c=col[F.u10]; else if(i===0&&j===1) c=col[F.u01];
+      g+=tri([P(i,j),P(i+1,j),P(i,j+1)],c); if(i+j<2) g+=tri([P(i+1,j),P(i,j+1),P(i+1,j+1)], (i===0&&j===0)?col[F.n]:'#c3c8d3'); } }
+  g+=`<text x="${cx}" y="180" text-anchor="middle" font-size="12" fill="currentColor">ön yüz</text>`;
+  return `<svg viewBox="0 0 180 186" role="img" aria-label="Pyraminx üstten görünüş">${g}</svg>`; }
+// megaminx üst yüz: e = 5 kenar [F,R,BR,BL,L], c = 5 köşe [FR,RBR,BRBL,BLL,LF]; '#': işaretli, '.': değil, '?': fark etmez
+function megaTop(e,c,mode){ const cx=90,cy=86,R=76; const A=d=>[cx+R*Math.cos(d*Math.PI/180),cy+R*Math.sin(d*Math.PI/180)];
+  const cd=[54,-18,-90,-162,126]; const V=cd.map(A); const I=cd.map(d=>lerp([cx,cy],A(d),.42));
+  const on=mode==='eo'?'#ffd21f':'#1fb05a', off=mode==='eo'?'#b9bfcc':'#b9bfcc', any='#e6e8ee';
+  const colr=ch=>ch==='#'?on:ch==='?'?any:off;
+  let g=`<polygon points="${pt(V)}" fill="#14161c" stroke="#14161c" stroke-width="6" stroke-linejoin="round"/>`;
+  const st=(p,c)=>`<polygon points="${pt(shrink(p,.86))}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=st(I, mode==='eo'?'#ffd21f':'#e6e8ee');
+  // kenarlar: konum k, köşe k-1 ile k arasında. Sıra: F (köşe LF[4] ile FR[0] arası) ...
+  const edgeBetween=[[4,0],[0,1],[1,2],[2,3],[3,4]];
+  edgeBetween.forEach(([a,b],k)=>{ const Va=V[a],Vb=V[b]; g+=st([lerp(Va,Vb,.3),lerp(Va,Vb,.7),I[b],I[a]],colr(e[k])); });
+  for(let k=0;k<5;k++){ const p=V[k],pn=V[(k+1)%5],pp=V[(k+4)%5]; g+=st([p,lerp(p,pn,.3),I[k],lerp(p,pp,.3)],colr(c[k])); }
+  const lab=[['ön',90,182],['sağ',184,62],['sol',-4,62]]; lab.forEach(([t,x,y])=>g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" fill="currentColor">${t}</text>`);
+  return `<svg viewBox="-24 0 228 190" role="img" aria-label="Megaminx üst yüz">${g}</svg>`; }
+
+/* ---------- veriler ---------- */
+const FAM={nxn:'N×N küpler',diger:'Farklı mekanizmalar',sekil:'Şekil değiştirenler'};
+const LV=['','Kolay','Orta-kolay','Orta','Zor','Çok zor'];
+const P=[
+ {id:'3x3',n:'3×3 Küp',aka:'Rubik küpü, sihirli küp, 3×3×3',f:'nxn',d:2,ic:{k:'cube',n:3}},
+ {id:'2x2',n:'2×2 Küp',aka:'cep küpü, mini küp',f:'nxn',d:1,ic:{k:'cube',n:2,l:'O',r:'B'}},
+ {id:'4x4',n:'4×4 Küp',aka:'4×4×4',f:'nxn',d:3,ic:{k:'cube',n:4,l:'B',r:'O'}},
+ {id:'5x5',n:'5×5 Küp',aka:'5×5×5',f:'nxn',d:3,ic:{k:'cube',n:5,l:'G',r:'O'}},
+ {id:'6x6-7x7',n:'6×6 ve 7×7',aka:'6×6×6, 7×7×7',f:'nxn',d:4,ic:{k:'cube',n:6,l:'R',r:'B'}},
+ {id:'buyuk',n:'8×8 ve üstü',aka:'9×9, 12×12, 17×17 ve diğer dev küpler',f:'nxn',d:5,ic:{k:'cube',n:9,l:'O',r:'G'}},
+ {id:'pyraminx',n:'Pyraminx',aka:'piramit küp, üçgen küp',f:'diger',d:1,ic:{k:'pyra'}},
+ {id:'skewb',n:'Skewb',aka:'çapraz küp',f:'diger',d:2,ic:{k:'cube',kind:'skewb',l:'B',r:'O'}},
+ {id:'megaminx',n:'Megaminx',aka:'12 yüzlü küp, dodekahedron',f:'diger',d:4,ic:{k:'mega'}},
+ {id:'kilominx',n:'Kilominx',aka:'2×2 megaminx',f:'diger',d:3,ic:{k:'mega',kilo:true}},
+ {id:'ivy',n:'Ivy küp',aka:'yaprak küp, sarmaşık küp',f:'diger',d:1,ic:{k:'cube',kind:'ivy'}},
+ {id:'dino',n:'Dino küp',aka:'X küp',f:'diger',d:1,ic:{k:'cube',kind:'dino',l:'B',r:'Y'}},
+ {id:'square-1',n:'Square-1',aka:'Square One, SQ1, pasta küp',f:'diger',d:4,ic:{k:'cube',kind:'sq1',l:'R',r:'B'},soon:true},
+ {id:'ayna',n:'Ayna küp',aka:'mirror küp, gümüş küp, farklı boyutlu küp',f:'sekil',d:3,ic:{k:'cube',kind:'mirror',t:'S',l:'S',r:'S'}},
+ {id:'axis',n:'Axis küp',aka:'eksen küp',f:'sekil',d:3,ic:{k:'cube',kind:'axis'}},
+ {id:'fisher',n:'Fisher küp',aka:'45° kesimli küp',f:'sekil',d:3,ic:{k:'cube',kind:'axis',l:'Y',r:'B'}},
+ {id:'windmill',n:'Windmill küp',aka:'yel değirmeni küp',f:'sekil',d:3,ic:{k:'cube',kind:'axis',l:'O',r:'G'}},
+ {id:'ghost',n:'Ghost küp',aka:'hayalet küp',f:'sekil',d:5,ic:{k:'cube',kind:'axis',t:'S',l:'S',r:'S'}},
+ {id:'mastermorphix',n:'Mastermorphix',aka:'piramit şekilli 3×3',f:'sekil',d:3,ic:{k:'pyra',f:'O',r:'G',n:3}},
+ {id:'pyramorphix',n:'Pyramorphix',aka:'piramit şekilli 2×2',f:'sekil',d:2,ic:{k:'pyra',f:'Y',r:'R',n:2}},
+ {id:'void',n:'Void küp',aka:'boşluklu küp, merkezsiz küp',f:'sekil',d:3,ic:{k:'cube',kind:'void',l:'B',r:'R'}},
+ {id:'resimli',n:'Resimli ve Sudoku küpler',aka:'fotoğraflı küp, sayılı küp, süperküp',f:'sekil',d:3,ic:{k:'cube',n:3,l:'O',r:'B'}}
+];
+// ikon tanımlarında t/l/r renkleri
+P.forEach(p=>{ if(p.ic.t) p.ic.tc=p.ic.t; });
+function iconOf(p,size){ const ic=p.ic; if(ic.k==='cube'){ return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">${cube({x:60,y:8,s:44,n:ic.n||3,t:ic.tc||'W',l:ic.l||'G',r:ic.r||'R',kind:ic.kind||'grid'})}</svg>`; } return icon(ic,size); }
+
+/* algoritma kutusu */
+const alg=(a,note,name)=>`<div class="alg">${name?`<span class="nm">${esc(name)}</span>`:''}<code>${esc(a)}</code><button class="cp" data-a="${esc(a)}" type="button">Kopyala</button>${note?`<span class="note">${note}</span>`:''}</div>`;
+const tip=t=>`<div class="tip">${t}</div>`;
+const cases=list=>`<div class="cases">${list.map(c=>`<div class="case">${c.svg||''}<b>${c.t}</b>${c.p?`<p>${c.p}</p>`:''}${c.a?alg(c.a,c.n||'',c.nm):''}</div>`).join('')}</div>`;
+
+/* ortak adımlar */
+const S3={
+ cross:{h:'Beyaz artı',b:`<p>Sarı merkezi yukarı alın ve dört beyaz kenarı sarı merkezin çevresine getirin (papatya). Sonra her beyaz kenar için: üst katmanı çevirerek kenarın yan rengini aynı renkli merkezin üstüne getirin ve o yüzü iki kez çevirin (örneğin <b>F2</b>). Kenar aşağı iner ve beyaz artının bir kolu olur.</p>${tip('Dört kenar da inince alt yüzde beyaz bir artı, yanlarda da merkezlerle aynı renkte birer kenar görürsünüz.')}`},
+ corners:{h:'Beyaz köşeler',b:`<p>Küpü beyaz yüz altta olacak şekilde tutun. Takacağınız beyaz köşeyi, gideceği yerin tam üstüne getirin: üst katmanda sağ-ön-üst köşe. Köşe yerine oturup beyazı alta bakana kadar şunu tekrarlayın (en fazla 5 kez):</p>${alg("R U R' U'")}${tip('Bir köşe altta ama yanlış yerde ya da ters duruyorsa, bu hamleyi bir kez yapın: köşe üste çıkar, sonra doğru yerine götürün.')}`},
+ middle:{h:'Orta katman',b:`<p>Sarı yukarıda kalsın. Üst katmanda sarı içermeyen bir kenar bulun. Üst katmanı çevirerek kenarın ön rengini aynı renkli merkezin üstüne getirin (ön-üst). Kenarın üst rengi hangi yana gidiyorsa o algoritmayı yapın:</p>${alg("U R U' R' U' F' U F",'Üst renk sağ yüzün rengiyse: kenar sağ-ön yuvaya iner.','Sağa')}${alg("U' L' U L U F U' F'",'Üst renk sol yüzün rengiyse: kenar sol-ön yuvaya iner.','Sola')}${tip('Bir kenar orta katmanda yanlış yerde ya da ters takılıysa, o yuvaya herhangi bir üst kenarı aynı algoritmayla sokun; yanlış kenar üste çıkar.')}`},
+ ycross:{h:'Sarı artı',b:`<p>Yalnızca üst yüzdeki sarı kenarlara bakın (köşeleri şimdilik önemsemeyin). Üst katmanı çevirerek aşağıdaki şekillerden birine getirin ve algoritmayı yapın. Sarı artı çıkana kadar tekrarlayın; en fazla üç kez gerekir.</p>${cases([{svg:top3({u:'?.?.y.?.?'}),t:'Nokta',p:'Hiç sarı kenar yok: nasıl tutarsanız tutun.',a:"F R U R' U' F'"},{svg:top3({u:'?y?yy.?.?'}),t:'L şekli',p:'İki sarı kenar arkada ve solda olsun.',a:"F R U R' U' F'"},{svg:top3({u:'?.?yyy?.?'}),t:'Çizgi',p:'Sarı çizgi soldan sağa yatay dursun.',a:"F R U R' U' F'"}])}`},
+ yface:{h:'Sarı yüz',b:`<p>Şimdi köşeleri döndürüp bütün üst yüzü sarı yapacağız. Üstte kaç köşenin sarısı yukarı bakıyor, sayın. Üst katmanı çevirerek uygun tutuşa getirin, algoritmayı yapın, tekrar sayın. En fazla üç kez gerekir.</p>${cases([{svg:top3({u:'?y?yyyyy?',l:'???',f:'???'}),t:'Bir köşe sarı',p:'O köşe sol-önde olsun.',a:"R U R' U R U2 R'"},{svg:top3({u:'.y.yyy.y.',l:'??y'}),t:'Hiç köşe sarı değil',p:'Sol-ön köşenin sarısı sol yüze baksın.',a:"R U R' U R U2 R'"},{svg:top3({u:'?y?yyy.y?',f:'y??'}),t:'İki köşe sarı',p:'Sol-ön köşenin sarısı öne baksın.',a:"R U R' U R U2 R'"}])}`},
+ cperm:{h:'Köşelerin yeri',b:`<p>Yan yüzlerde, aynı yüzdeki iki üst köşenin rengi aynıysa buna <b>far</b> denir. Üst katmanı çevirerek farı arkaya alın ve algoritmayı yapın. Hiç far yoksa algoritmayı bir kez yapın; far oluşur, onu arkaya alıp tekrar yapın. Sonunda üst katmanı çevirip köşeleri yerine oturtun.</p>${cases([{svg:top3({u:'yyyyyyyyy',b:'r?r'}),t:'Far arkada',p:'Arka yüzün iki üst köşesi aynı renk.',a:"R' F R' B2 R F' R' B2 R2"}])}`},
+ eperm:{h:'Kenarların yeri',b:`<p>Köşeler yerindeyken yan yüzlere bakın. Kenarı da köşeleriyle aynı renkte olan bir yüz <b>tamamen bitmiş</b> demektir. Küpü elinizde çevirip o yüzü arkaya alın ve algoritmayı yapın. Küp çözülmediyse aynı tutuşla bir kez daha yapın. Hiç bitmiş yüz yoksa önce bir kez yapın.</p>${cases([{svg:top3({u:'yyyyyyyyy',b:'rrr',l:'o?o',r:'b?b',f:'g?g'}),t:'Bitmiş yüz arkada',p:'Diğer üç kenar yer değiştirecek.',a:"R U' R U R U R U' R' U' R2"}])}`}
+};
+const CENTER_ORI=`<p>Merkezin yönünün görüldüğü bulmacalarda (resimler, rakamlar, şekiller) her şey bittiğinde bir merkez dönük kalabilir.</p>${alg("R U R' U R U R' U R U R' U R U R' U R U R' U",'Üst merkezi 180° çevirir; başka hiçbir şey değişmez. Kısaca (R U R\' U) ×5.','180°')}${alg("U R L U2 R' L' U R L U2 R' L'",'Aynı işi yapan daha kısa yol: (U R L U2 R\' L\') ×2.','180°')}${alg("M E M' U M E' M' U'",'Üst ve sol merkezi birlikte 90° çevirir. Yön ters geldiyse tersini yapın: U M E M\' U\' M E\' M\'','90°+90°')}${tip('Geri kalan her şey çözülüyken tek bir merkez 90° dönük kalamaz. Öyle görünüyorsa iki merkez birlikte dönüktür; ikisini üst ve sol yüze alıp 90° algoritmasını kullanın.')}`;
+
+function shapeGuide(note){ return [
+ {h:'Önce şunu bilin',b:`<p>${note}</p><p>İçindeki mekanizma sıradan bir 3×3'tür. Aşağıdaki adımlar 3×3 rehberiyle aynıdır; tek fark, rengi değil şekli eşleştirmeniz gerekebilmesidir.</p>`},
+ S3.cross,S3.corners,S3.middle,S3.ycross,S3.yface,S3.cperm,S3.eperm,
+ {h:'Dönük merkezler',b:CENTER_ORI}]; }
+
+const pyrCases=[
+ {v:'LLRRFF',t:'Üç kenar döner (1)',p:'Ön yüzün iki üst kenarı sol yüzün rengini gösteriyor.',a:"R U' R' U' R U' R'"},
+ {v:'RRFFLL',t:'Üç kenar döner (2)',p:'Ön yüzün iki üst kenarı sağ yüzün rengini gösteriyor.',a:"R U R' U R U R'"},
+ {v:'RLFLRF',t:'İki kenar ters',p:'Arkadaki kenar doğru; öndeki iki kenar yerinde ama ters.',a:"L R' L' R U' R U R'"},
+ {v:'FRLRFL',t:'Döngü ve çevirme (1)',p:'Ön yüzde sağ üst kenar yeşil (doğru renk), sol üst kenar sağ yüzün rengi.',a:"L U R U' R' L'"},
+ {v:'RFRLFL',t:'Döngü ve çevirme (2)',p:'Ön yüzde sol üst kenar doğru renk, sağ üst kenar sağ yüzün rengi.',a:"L R U R' U' L'"}];
+
+const G={
+'3x3':{intro:'Katman katman yöntem: önce beyaz yüz, sonra orta katman, en son sarı yüz. Toplam 6 algoritma; hepsi aşağıda.',time:'İlk çözüm: 1–2 saat çalışma',solver:'t3',steps:[S3.cross,S3.corners,S3.middle,S3.ycross,S3.yface,S3.cperm,S3.eperm],rel:['2x2','4x4','resimli']},
+'2x2':{intro:'2×2, 3×3\'ün yalnızca köşeleridir. Aynı köşe adımlarını kullanırsınız; merkez olmadığı için renk düzenini ilk taktığınız köşeden okursunuz.',time:'İlk çözüm: 30 dakika',steps:[
+ {h:'İlk katman',b:`<p>Beyaz bir köşeyi alt-sol-arkada sabit kabul edin; diğer üç beyaz köşeyi ona göre yerleştirin. Komşu köşelerin yan renkleri birbirini tutmalı. Köşeyi gideceği yerin üstüne (sağ-ön-üst) getirip yerine oturana kadar tekrarlayın:</p>${alg("R U R' U'")}`},
+ {h:'Sarı yüz',b:S3.yface.b},
+ {h:'Köşelerin yeri',b:`<p>Aynı yüzdeki iki üst köşe aynı renkteyse (far), üst katmanı çevirerek farı arkaya alın ve yapın. Far yoksa bir kez yapın, oluşan farı arkaya alıp tekrar yapın. Sonunda üst katmanı çevirin.</p>${alg("R' F R' B2 R F' R' B2 R2")}`}],rel:['3x3','pyramorphix']},
+'4x4':{intro:'İndirgeme yöntemi: merkezleri topla, kenar parçalarını eşleştir, sonra 3×3 gibi çöz. 4×4\'e özgü iki durum (parite) için iki algoritma var.',time:'İlk çözüm: birkaç saat',steps:[
+ {h:'Merkezler',b:`<p>Her yüzün ortasındaki 2×2'lik alanı tek renk yapın. Önce beyaz ve sarı merkezleri karşılıklı iki yüze toplayın, sonra kalan dördü. Merkez parçalarını taşırken iç katman hamlelerini (r, Uw…) kullanın; bitmiş merkezleri bozmamak için iç katmanı çevirdikten sonra geri çevirin.</p>${tip('4×4\'te sabit merkez yoktur. Renk sırası 3×3 ile aynı olmalı: bir köşe parçasına bakın; örneğin beyaz-kırmızı-yeşil köşede beyaz üstteyken kırmızı ve yeşilin sırası, merkezlerin sırasıdır.')}`},
+ {h:'Kenar eşleştirme',b:`<p>Her kenar iki parçadan oluşur; aynı renkteki iki parçayı yan yana getirmeniz gerekir. Eşleşecek iki parçayı sağ-ön ve sol-ön kenarların <b>üst yarılarına</b> koyun; ikisi de aynı rengi öne göstersin. Sonra:</p>${alg("Uw' R U R' F R' F' R Uw",'Sol-ön üstteki parça sağ-ön kenarın alt yarısına geçer ve sağ-ön üstteki eşiyle birleşir. Merkezler bozulmaz; yalnızca üst katman ve bir alt köşe değişir.')}${tip('Bitmiş kenarları üst katmana alarak saklayın; yeni çiftleri ön-sağ ve ön-solda kurun.')}`},
+ {h:'3×3 gibi çözün',b:`<p>Artık her merkez ve her kenar tek parça gibi davranır. Yalnızca dış katmanları çevirerek <a href="#3x3">3×3 rehberindeki</a> adımları izleyin.</p>`},
+ {h:'Tek kenar ters (OLL paritesi)',b:`<p>Sarı artı yaparken bir tek kenar ters kalıyorsa (3×3'te olamayacak durum), o kenarı öne-üste alın:</p>${alg("r2 B2 U2 l U2 r' U2 r U2 F2 r F2 l' B2 r2",'r ve l: yalnızca ikinci katman. Ön-üst kenarın iki parçası yer değiştirir; başka hiçbir şey değişmez.')}`},
+ {h:'İki kenar yer değiştirmiş (PLL paritesi)',b:`<p>Son adımda yalnızca iki kenar yer değiştirmiş görünüyorsa, onları ön-üst ve arka-üste alın:</p>${alg("r2 U2 r2 Uw2 r2 Uw2",'Ardından U2 yapın. Ön-üst ve arka-üst kenarlar yer değiştirir.')}`}],rel:['3x3','5x5','6x6-7x7']},
+'5x5':{intro:'4×4 ile aynı indirgeme fikri: merkezler, kenarlar, sonra 3×3. 5×5\'te merkezler sabittir, bu yüzden renk sırası hazırdır.',time:'İlk çözüm: birkaç saat',steps:[
+ {h:'Merkezler',b:`<p>Her yüzün ortasındaki 3×3'lük alanı merkez parçasının rengiyle doldurun. Önce satır satır (1×3 şeritler) kurup şeritleri yerleştirmek kolaydır. Karşılıklı iki yüzle başlayın.</p>`},
+ {h:'Kenarlar',b:`<p>Her kenar üç parçadır: ortada sabit bir orta parça ve iki yanında kanatlar. Kanatları, aynı renkteki orta parçanın iki yanına toplayın. Bir kenarı bitirince üst katmana alıp saklayın.</p>`},
+ {h:'3×3 gibi çözün',b:`<p>Yalnızca dış katmanlarla <a href="#3x3">3×3 rehberini</a> izleyin.</p>`},
+ {h:'Kanatlar ters (kenar paritesi)',b:`<p>Son kenarda iki kanat orta parçaya göre ters duruyorsa o kenarı öne-üste alın:</p>${alg("r2 B2 U2 l U2 r' U2 r U2 F2 r F2 l' B2 r2",'r ve l: yalnızca ikinci katman. Ön-üst kenarın iki kanadı yer değiştirir, orta parça ve geri kalan her şey olduğu gibi kalır.')}${tip('5×5\'te iki kenarın yer değiştirdiği son adım paritesi olmaz.')}`}],rel:['4x4','6x6-7x7']},
+'6x6-7x7':{intro:'Büyük küpler de indirgemeyle çözülür. Fark, her kenarda birden fazla kanat çifti (yörünge) olmasıdır; parite her yörüngede ayrı çıkabilir.',time:'İlk çözüm: bir akşam',steps:[
+ {h:'Merkezler',b:`<p>Her yüzün iç alanını (6×6'da 4×4, 7×7'de 5×5) şerit şerit doldurun. 7×7'de ortadaki parça sabittir; 6×6'da değildir, renk sırasını bir köşe parçasından okuyun.</p>`},
+ {h:'Kenarlar',b:`<p>Kanatları kenar kenar eşleştirin. Aynı mesafedeki kanatlar (dıştan ikinci, üçüncü…) birbirinin eşidir.</p>`},
+ {h:'3×3 gibi çözün',b:`<p>Dış katmanlarla <a href="#3x3">3×3 rehberini</a> izleyin.</p>`},
+ {h:'Parite (her yörünge için)',b:`<p>Ön-üst kenarda dıştan <b>k.</b> sıradaki iki kanat ters ise, aşağıdaki algoritmada r ve l yalnızca k. katmanı çevirir (k = 2 ya da 3):</p>${alg("2r2 B2 U2 2l U2 2r' U2 2r U2 F2 2r F2 2l' B2 2r2",'k = 2 için. k = 3 ise 2r yerine 3r, 2l yerine 3l yazın.')}<p>6×6'da son adımda ön-üst ve arka-üst kenarların k. kanatları yer değiştirmişse:</p>${alg("2r2 U2 2r2 3Uw2 2r2 3Uw2",'Ardından U2. k = 3 ise 2r yerine 3r. 3Uw her zaman üstten üç katmandır.')}`}],rel:['4x4','5x5','buyuk']},
+'buyuk':{intro:'8×8, 9×9, 12×12, hatta 17×17: yöntem değişmez, yalnızca sabır ister. Aşağıda genel kural ve sitedeki 12×12 çözücü var.',time:'İlk çözüm: saatler',solver:'t12',steps:[
+ {h:'Merkezler, sonra kenarlar',b:`<p>N×N küpte her yüzün iç alanı (N−2)×(N−2)'dir. Şeritler kurup yerleştirerek doldurun. Sonra her kenardaki kanatları, dıştan aynı mesafedekiler birbirinin eşi olacak şekilde toplayın.</p>`},
+ {h:'3×3 aşaması',b:`<p>Dış katmanlarla <a href="#3x3">3×3 rehberini</a> izleyin.</p>`},
+ {h:'Genel parite kuralı',b:`<p>Ön-üst kenarın dıştan k. kanat çifti ters ise:</p>${alg("kr2 B2 U2 kl U2 kr' U2 kr U2 F2 kr F2 kl' B2 kr2",'kr ve kl: yalnızca k. katman. Bu kural 6×6, 7×7 ve 8×8 için benzetimde denendi.')}<p>Çift kenarlı küplerde (8×8, 10×10, 12×12…) ön-üst ve arka-üst kenarların k. kanatları yer değiştirmişse:</p>${alg("kr2 U2 kr2 (N/2)Uw2 kr2 (N/2)Uw2",'Ardından U2. (N/2)Uw: küpün üst yarısı, örneğin 12×12\'de 6Uw.')}`},
+ {h:'12×12 çözücüyü deneyin',b:`<p>Sitedeki 12×12 çözücü bu yöntemi bilgisayarda uygular: köşeleri en kısa yoldan, merkezleri ve kenarları komütatörlerle çözer. Hamle sayısı binlerce olabilir; bu, büyük küpler için olağandır.</p><p><a href="#cozuculer" data-solver="t12">12×12 çözücüyü aç</a></p>`}],rel:['6x6-7x7','4x4']},
+'pyraminx':{intro:'En kolay bulmacalardan biri. Uçlar, merkezler, alt yüz ve beş durumlu son katman.',time:'İlk çözüm: 20 dakika',steps:[
+ {h:'Uçlar',b:`<p>Her köşedeki küçük ucu (u, l, r, b) çevirerek, hemen altındaki üç renkli merkez parçasıyla aynı renklere getirin. Uçlar başka hiçbir parçayı etkilemez.</p>`},
+ {h:'Merkezler',b:`<p>Alt yüzün rengini seçin: sol, sağ ve arka köşedeki üç merkez parçasının ortak rengi. Bu üç köşeyi (L, R, B) çevirerek her birinin bu rengi aşağı bakacak şekilde ayarlayın. Merkezler hiçbir zaman yer değiştirmez, yalnızca döner.</p>`},
+ {h:'Alt yüzün kenarları',b:`<p>Alt yüzde üç kenar var. Doğru kenarı bulun, üst katmanda gideceği yerin üstüne getirin, alttaki köşelerden biriyle (L ya da R) indirin. Yerleştirdiğiniz kenarları bozmamak için her indirmeden sonra o köşeyi geri çevirmeyi unutmayın.</p>`},
+ {h:'Son üç kenar',b:`<p>Önce üst köşeyi (U) çevirerek üstteki merkezleri yan merkezlerle hizalayın. Bulmacayı, aşağıdaki çizimlerden biri gibi görünene kadar (alt yüz altta kalacak şekilde) döndürün. Çizimde üstteki köşe ortada, ön yüz aşağıda; renkler örnektir (ön yeşil, sol kırmızı, sağ mavi).</p>${cases(pyrCases.map(c=>({svg:pyraTop(c.v),t:c.t,p:c.p,a:c.a})))}${tip('Bu beş durum, üç kenarın olası bütün 11 karışık hâlini kapsar. Her durum tek algoritmayla biter.')}`}],rel:['skewb','mastermorphix','pyramorphix']},
+'skewb':{intro:'Skewb\'de her hamle 4 köşeyi ve 3 merkezi oynatır. İlk katman, üst köşeler ve merkezler: yalnızca R ve L köşelerini kullanan kısa kalıplarla.',time:'İlk çözüm: 30 dakika',steps:[
+ {h:'İlk katman',b:`<p>Bir merkez seçin (örneğin beyaz) ve çevresindeki dört köşeyi, yan renkleri birbirini tutacak şekilde o merkezin çevresine yerleştirin. Bu adım sezgiseldir: köşeyi yerine getiren hamleyi yapın, bozduğunuz parçayı geri çevirin.</p>${tip('Notasyon için yukarıdaki Skewb kutusuna bakın: R sağ-ön-üst, L sol-ön-üst köşedir.')}`},
+ {h:'Üst köşeler',b:`<p>Bitmiş katmanı alta alın. Üstte kaç köşenin üst rengi yukarı bakıyor, sayın: 0, 2 ya da 4 olur. Aşağıdaki kalıbı en fazla iki kez yaparsınız.</p>${alg("L R' L' R",'','A')}${cases([{t:'Hiçbiri yukarıda değil',p:'Bir yan yüzde iki üst rengi yan yana görünür. Bulmacayı (alt yüz altta kalacak şekilde) çevirip o yüzü sola alın, A yapın.',a:"L R' L' R",nm:'A'},{t:'İkisi yukarıda',p:'Bulmacayı çevirip sağ yüzde bir üst rengi görünecek şekilde tutun, A yapın. Sonra yukarıdaki duruma geçersiniz.',a:"L R' L' R",nm:'A'}])}`},
+ {h:'Üst merkez',b:`<p>Merkezler için üç kalıp kullanacağız; her biri dört hamlenin üç kez tekrarıdır ve köşeleri hiç bozmaz:</p>${alg("R' L' R L R' L' R L R' L' R L",'Üst ile sağ, ön ile sol merkez yer değiştirir.','P')}${alg("R L R' L' R L R' L' R L R' L'",'Sağ ile ön, sol ile üst merkez yer değiştirir.','Q')}${alg("R L' R' L R L' R' L R L' R' L",'Sağ ile sol, üst ile ön merkez yer değiştirir.','W')}<p>Üst rengin merkezi yanlardan birindeyse bulmacayı (y ile) çevirip o merkezi öne alın ve <b>W</b> yapın.</p>`},
+ {h:'Yan merkezler',b:`<p>Bir yüzün doğru rengi, o yüzdeki köşe parçalarının rengidir. Duruma göre sırayla yapın (y: bütün bulmacayı üstten saat yönünde 90° çevirmek):</p>${cases([{t:'Bir yan merkez doğru, sağdakinde arka rengi',p:'Doğru merkezi öne alın.',a:"W y' P y"},{t:'Bir yan merkez doğru, sağdakinde sol rengi',p:'Doğru merkezi öne alın.',a:"y Q y2 P y"},{t:'Karşılıklılar yer değiştirmiş',p:'Ön↔arka ve sağ↔sol.',a:"y' P y y P y' P"},{t:'Komşular yer değiştirmiş',p:'Ön↔sağ ve arka↔sol. Ön↔sol ise önce y yapın.',a:"y2 W y2 y Q y' P"}])}${tip('Kalıp adları (P, Q, W) yukarıdaki üç uzun dizinin kısaltmasıdır.')}`}],rel:['pyraminx','dino','ivy']},
+'megaminx':{intro:'Megaminx, 12 yüzlü bir 3×3 gibidir. Bir yüzden başlayıp katman katman ilerlenir; son katman beş kenar ve beş köşedir.',time:'İlk çözüm: 2–3 saat',steps:[
+ {h:'Yıldız ve ilk yüz',b:`<p>Beyaz yüzün beş kenarını, yan renkleri komşu merkezlerle eşleşecek şekilde yerleştirin (yıldız). Sonra beyaz köşeleri takın: köşeyi gideceği yerin üstüne getirin ve yerine oturana kadar tekrarlayın:</p>${alg("R U R' U'",'Hedef köşe sağ-ön-altta, takılacak köşe onun üstünde (sağ-ön-üst) olsun.')}`},
+ {h:'Ara katmanlar',b:`<p>Beyazı alta alın ve yukarı doğru, her seferinde bir merkez çevresini tamamlayarak ilerleyin. Kenar yerleştirmek için 3×3'teki orta katman algoritmaları aynen çalışır; hedef yuvayı sağ-öne (F ile R arası) ya da sol-öne alın:</p>${alg("U R U' R' U' F' U F",'Üstteki kenar sağ-ön yuvaya iner.','Sağa')}${alg("U' L' U L U F U' F'",'Üstteki kenar sol-ön yuvaya iner.','Sola')}${tip('Her yeni katmanda önce köşeleri, sonra kenarları takın; böylece bitmiş kısmı bozmadan üstteki serbest yüzleri kullanırsınız.')}`},
+ {h:'Son katman: kenarların yönü',b:`<p>Üst yüzde sarısı yukarı bakan kenarları sayın: 1, 3 ya da 5 olur. Üst katmanı çevirerek uygun tutuşa getirin:</p>${cases([{svg:megaTop('.#.##','?????','eo'),t:'İki ters kenar, aralarında biri var',p:'Terslerden biri önde, diğeri arka-sağda.',a:"F R U R' U' F'",n:'Bitirir.'},{svg:megaTop('##..#','?????','eo'),t:'İki ters kenar yan yana',p:'İkisi arkada (arka-sağ ve arka-sol).',a:"F R U R' U' F'",n:'Bir önceki duruma geçer.'},{svg:megaTop('...#.','?????','eo'),t:'Yalnız bir kenar doğru',p:'Doğru kenar arka-solda.',a:"F R U R' U' F'",n:'İlk duruma geçer.'}])}`},
+ {h:'Son katman: kenarların yeri',b:`<p>Bir kenar, yan rengi altındaki merkezle aynıysa <b>doğrudur</b>. Önce üst katmanı çevirerek en çok doğru kenarı yakalayın.</p>${alg("R U R' U R U2' R'",'Ön ve sol kenar yerinde kalır; sağ, arka-sağ ve arka-sol kenarlar döner. Köşeler bozulur, sonra düzelteceğiz.','A')}${cases([{svg:megaTop('#...#','?????','ep'),t:'Yan yana iki doğru kenar',p:'Onları öne ve sola alın. A yapın; bitmediyse bir kez daha.',a:"R U R' U R U2' R'",nm:'A'},{svg:megaTop('....#','?????','ep'),t:'Diğer durumlar',p:'Üstü çevirip tek bir doğru kenar yakalayın, onu sola alın, A yapın ve baştan bakın.',a:"R U R' U R U2' R'",nm:'A'}])}${tip('Benzetimde bu kural, beş kenarın olası bütün dizilişlerini en fazla üç A ile bitirdi.')}`},
+ {h:'Son katman: köşelerin yeri',b:`<p>Bir köşenin üç rengi, çevresindeki üç merkezin renkleriyse <b>yerindedir</b> (dönük olabilir). Üst katmanı artık çevirmeyin; bulmacayı elinizde döndürün.</p>${alg("R U2' L' U2 R' U2' L U2",'Sol-ön ve sol-arka köşeler yerinde kalır, diğer üç köşe döner.','K')}${cases([{svg:megaTop('?????','...##','ep'),t:'Yan yana iki köşe yerinde',p:'Onları sola alın (sol-ön ve sol-arka). K yapın; bitmediyse bir kez daha.',a:"R U2' L' U2 R' U2' L U2",nm:'K'},{svg:megaTop('?????','#..#.','ep'),t:'Aralarında bir köşe olan iki köşe yerinde',p:'Aradaki köşeyi sol-öne alın, K yapın.',a:"R U2' L' U2 R' U2' L U2",nm:'K'},{svg:megaTop('?????','....#','ep'),t:'Tek köşe yerinde',p:'Onu sol-öne alın, K yapın. Hiç yoksa nasıl tutarsanız tutun K yapın.',a:"R U2' L' U2 R' U2' L U2",nm:'K'}])}`},
+ {h:'Son katman: köşelerin yönü',b:`<p>Bulmacayı sabit tutun. Dönük bir köşeyi sağ-ön-üste alın ve sarısı yukarı bakana kadar tekrarlayın (2 ya da 4 kez):</p>${alg("R' DR' R DR")}<p>Sonra <b>yalnızca U</b> ile bir sonraki dönük köşeyi sağ-ön-üste getirin ve tekrarlayın. Ara adımlarda alt katmanların bozulması normaldir; son köşe de bitince hepsi kendiliğinden yerine döner. En sonda U ile hizalayın.</p>`}],rel:['kilominx','3x3']},
+'kilominx':{intro:'Kilominx, Megaminx\'in yalnızca köşeleridir: kenar ve merkez yok. Megaminx rehberindeki köşe adımları aynen geçerlidir.',time:'İlk çözüm: 1 saat',steps:[
+ {h:'İlk yüz',b:`<p>Merkez olmadığı için bir köşeyi sabit kabul edin ve beş köşeden oluşan ilk yüzü onun renklerine göre kurun. Köşeyi gideceği yerin üstüne getirip tekrarlayın:</p>${alg("R U R' U'")}`},
+ {h:'Ara katmanlar',b:`<p>Aynı yöntemle köşe köşe yukarı çıkın. Renk sırasını önceden çözülmüş köşelerden okuyun.</p>`},
+ {h:'Son katman: köşelerin yeri',b:`<p>Megaminx'teki kuralla:</p>${alg("R U2' L' U2 R' U2' L U2",'Sol-ön ve sol-arka köşeler yerinde kalır, diğer üçü döner. Yan yana iki doğru köşeyi sola alın; tek doğru köşeyi sol-öne alın.','K')}`},
+ {h:'Son katman: köşelerin yönü',b:`<p>Dönük köşeyi sağ-ön-üste alın, üst rengi yukarı bakana kadar tekrarlayın, sonra yalnızca U ile sıradakine geçin:</p>${alg("R' DR' R DR")}`}],rel:['megaminx','2x2']},
+'ivy':{intro:'Ivy\'de dört köşe yerinde döner, altı yaprak (merkez) yer değiştirir. Bir tek fikirle çözülür.',time:'İlk çözüm: 10 dakika',steps:[
+ {h:'Köşeleri döndürün',b:`<p>Köşeler hiç yer değiştirmez, yalnızca döner. Her yüzde çapraz duran iki köşe parçası aynı renkte olmalı. Köşeleri tek tek çevirerek bütün yüzlerde bu eşleşmeyi sağlayın (yapraklar bu sırada karışabilir).</p>`},
+ {h:'Yaprakları yerleştirin',b:`<p>İki köşe seçin; bunlara A ve B diyelim. Şu dizi köşeleri eski hâline döndürür ve yalnızca üç yaprağı yer değiştirir: iki köşenin ortak yüzündeki yaprak ile iki yan yüzün yaprakları.</p>${alg("A B A' B'",'Döngü ters yöne gidiyorsa B A B\' A\' yapın.')}${tip('Yaprakların yeri yanlışsa mutlaka çift sayıda yer değişimi vardır; bu üçlü döngüler hepsini çözer.')}`}],rel:['dino','skewb']},
+'dino':{intro:'Dino küpte yalnızca 12 kenar parçası var; her köşe hamlesi çevresindeki üç kenarı döndürür. Kenarlar ters dönemez, sadece yer değiştirir.',time:'İlk çözüm: 15 dakika',steps:[
+ {h:'Bir yüzü kurun',b:`<p>Bir rengin dört parçasını bir yüzde toplayın. Köşe hamleleri üçer parça taşıdığı için sezgiyle kolayca yapılır.</p>`},
+ {h:'Orta kuşak ve diğer yüz',b:`<p>Bitmiş yüzü üste alın ve alttaki parçaları yerleştirmeye devam edin. Bitmiş parçaları bozmamak için, bir köşeyi çevirip işiniz bitince geri çevirin.</p>`},
+ {h:'Son parçalar',b:`<p>Bir kenarı paylaşan iki komşu köşe seçin (A ve B). Bu dizi yalnızca üç kenarı döndürür, gerisini olduğu gibi bırakır:</p>${alg("A B A' B'")}`}],rel:['ivy','skewb']},
+'square-1':{intro:'Square-1 rehberi hazırlanıyor. Bu bulmaca çevrildikçe şekil değiştirir; önce küp şekline döndürmek gerekir.',time:'Yakında',steps:[
+ {h:'Şimdilik',b:`<p>Square-1'in algoritmalarını henüz benzetimde doğrulamadık, bu yüzden adım adım rehber koymadık. Bu arada aşağıdaki "Listede yoksa" bölümündeki genel yöntem işinize yarayabilir.</p><p><a href="#yontem">Genel yönteme git</a></p>`}],rel:['3x3']},
+'ayna':{intro:'Renk yerine parçaların kalınlığı farklıdır. Çözülünce tam bir küp olur.',time:'İlk çözüm: 3×3 bilen için 1 saat',note:'Ayna küpte bütün parçalar aynı renktir ama her katman farklı kalınlıktadır. Bir parçanın doğru yerde olduğunu, komşularıyla düz bir yüzey oluşturmasından anlarsınız. Merkezler de farklı kalınlıktadır; her yüzün düzlemini o yüzün merkezi belirler.'},
+'axis':{intro:'Çevirince şekli bozulan, ama içi 3×3 olan bir küp.',time:'İlk çözüm: 3×3 bilen için 1 saat',note:'Axis küpte kesikler eğiktir; karıştırınca parçaların neyin köşesi, neyin kenarı olduğu anlaşılmaz. Her yüzün tam ortasındaki tek parça merkezdir; köşe parçaları üç yüzeye, kenar parçaları iki yüzeye dokunur. Axis\'te merkezlerin yönü görünür; sonda dönük kalırsa son adıma bakın.'},
+'fisher':{intro:'3×3\'ün kesimleri dikey eksende 45° döndürülmüş hâli.',time:'İlk çözüm: 3×3 bilen için 1 saat',note:'Fisher küpte yan yüzlerin bazı merkezleri köşe ya da kenar gibi görünür. Karıştırmadan önce bir hamle yapıp hangi parçanın merkez gibi davrandığını izleyin. Bazı merkezlerin yönü görünür; sonda dönük kalırsa son adıma bakın.'},
+'windmill':{intro:'Kesimleri kaydırılmış, yel değirmenine benzeyen bir 3×3.',time:'İlk çözüm: 3×3 bilen için 1 saat',note:'Windmill küpte parçalar düzensiz görünür ama mekanizma 3×3\'tür. Merkezlerin yönü görünebilir; sonda dönük kalırsa son adıma bakın.'},
+'ghost':{intro:'Şekil modlarının en zorlarından: hem renksiz hem eğik kesimli.',time:'İlk çözüm: uzun bir akşam',note:'Ghost küpte parçalar tek renktir ve kesikler eğiktir; parçaları yalnızca şekilleri ve birbirine nasıl oturduklarıyla eşleştirirsiniz. Önce merkezleri tanıyın, sonra 3×3 adımlarını şekle bakarak uygulayın. Merkezlerin yönü görünür; sonda dönük kalırsa son adıma bakın.'},
+'mastermorphix':{intro:'Piramit görünümlü, içi 3×3 olan bulmaca.',time:'İlk çözüm: 3×3 bilen için 1 saat',note:'Mastermorphix bir dört yüzlü gibi görünür ama 3×3 gibi döner. Çözülmüş hâlde düzgün bir piramittir; parçaları şekline göre eşleştirin. Merkezlerin yönü önemlidir; sonda dönük kalırsa son adıma bakın.'},
+'resimli':{intro:'Resimli, sayılı ya da Sudoku desenli küplerde merkezlerin de doğru yöne bakması gerekir.',time:'İlk çözüm: 3×3 bilen için 30 dakika',note:'Bu küpler sıradan 3×3\'tür; tek fark, merkezdeki resmin ya da rakamın düz durması gerekmesidir. Önce normal 3×3 gibi çözün, sonra dönük merkezleri son adımdaki algoritmalarla düzeltin.'},
+'pyramorphix':{intro:'Piramit görünümlü 2×2.',time:'İlk çözüm: 2×2 bilen için 30 dakika',steps:null},
+'void':{intro:'Ortası boş 3×3: merkez parçası yok, bu yüzden 3×3\'te görmediğiniz bir parite çıkabilir.',time:'İlk çözüm: 3×3 bilen için 1 saat',steps:null}
+};
+['ayna','axis','fisher','windmill','ghost','mastermorphix','resimli'].forEach(k=>{ G[k].steps=shapeGuide(G[k].note); G[k].rel=['3x3','axis','ghost'].filter(x=>x!==k); });
+G.pyramorphix.steps=[{h:'Önce şunu bilin',b:`<p>Pyramorphix, içinde 2×2 mekanizması olan bir piramittir. Çözülmüş hâlde düzgün bir dört yüzlü olur. 2×2 rehberindeki adımları uygulayın; renkleri değil, parçaların düz bir yüzey oluşturup oluşturmadığını kontrol edin.</p>`},...G['2x2'].steps]; G.pyramorphix.rel=['2x2','mastermorphix'];
+G.void.steps=[S3.cross,S3.corners,S3.middle,S3.ycross,S3.yface,S3.cperm,S3.eperm,{h:'Void paritesi',b:`<p>Merkez olmadığı için "merkezler" aslında orta katmanların konumudur ve bir iç katman çeyrek tur dönük kalmış olabilir. Son katmanda yalnızca iki kenar yer değiştirmiş gibi bir durumla (3×3'te imkânsız) karşılaşırsanız:</p>${alg("E",'Orta yatay katmanı bir kez çeyrek tur çevirin. Orta katmanın kenarları bozulur: onları orta katman adımıyla yeniden yerleştirin, sonra son katmanı yeniden çözün.')}${tip('Void küpte merkez yerine her yüzün rengini, o yüzde zaten yerinde duran köşe ve kenarlardan okuyun.')}`}]; G.void.rel=['3x3','ayna'];
+
+/* ---------- kahraman çizimi ---------- */
+$('#heroart').innerHTML=`<svg viewBox="0 0 620 540"><defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3d6bff" stop-opacity=".55"/><stop offset="1" stop-color="#1747d4" stop-opacity="0"/></radialGradient></defs>
+<circle cx="320" cy="250" r="270" fill="url(#glow)"/>
+<g>${pyra({x:492,y:70,s:150,f:'G',r:'B'})}</g>
+<g>${cube({x:270,y:30,s:140,n:3,t:['W','W','W','Y','W','W','W','W','R'],l:['G','G','O','G','G','G','B','G','G'],r:['R','R','R','R','W','R','R','R','R']})}</g>
+<g>${mega({x:505,y:405,s:92})}</g>
+<g>${cube({x:100,y:330,s:70,kind:'skewb',t:['W','O','W','W','W'],l:'B',r:'Y'})}</g>
+</svg>`;
+
+/* ---------- katalog ---------- */
+let filt='all', query='';
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[×x]/g,'x').replace(/ı/g,'i').replace(/[^a-z0-9çğöşü ]/g,' ');
+function renderList(){ const q=norm(query).trim();
+  const rows=P.filter(p=>(filt==='all'||p.f===filt)&&(!q||norm(p.n+' '+p.aka+' '+FAM[p.f]).includes(q)));
+  $('#count').textContent = q||filt!=='all' ? `${rows.length} bulmaca gösteriliyor` : `${P.length} bulmaca`;
+  $('#list').innerHTML = rows.length ? rows.map(p=>`<a class="card" href="#${p.id}"><div class="ic">${iconOf(p,110)}</div><b>${esc(p.n)}</b><small>${esc(p.aka)}</small><div class="lvl" aria-label="Zorluk ${p.d}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=p.d?'on':''}"></i>`).join('')}<span style="margin-left:6px">${LV[p.d]}</span>${p.soon?' <span class="soon">Yakında</span>':''}</div></a>`).join('')
+   : `<div class="empty">Bu adla bir bulmaca bulamadık. <a href="#bul">Şekline göre bulmayı</a> ya da <a href="#yontem">genel yöntemi</a> deneyin.</div>`; }
+$('#filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filt=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderList(); });
+$('#q').addEventListener('input',e=>{ query=e.target.value; renderList(); });
+$('#sform').addEventListener('submit',e=>{ e.preventDefault(); query=$('#q').value; renderList(); $('#katalog').scrollIntoView({behavior:'smooth'}); });
+
+/* ---------- bulucu ---------- */
+const ic=(k,o={})=>{ if(k==='cube') return `<svg viewBox="0 0 120 120">${cube({x:60,y:8,s:44,n:3,...o})}</svg>`; if(k==='pyra') return `<svg viewBox="0 0 120 120">${pyra({x:58,y:10,s:96})}</svg>`; if(k==='mega') return `<svg viewBox="0 0 120 120">${mega({x:60,y:56,s:50})}</svg>`; return `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="#14161c"/><text x="60" y="72" font-size="40" text-anchor="middle" fill="#ffd21f">?</text></svg>`; };
+const TREE={q:'Bulmacanın genel şekli ne?',o:[
+ {l:'Küp: altı kare yüz',i:ic('cube'),n:{q:'Yüzlerdeki kesikler nasıl?',o:[
+   {l:'Düz ızgara, her yüzde eşit kareler',i:ic('cube',{n:4,l:'B',r:'O'}),n:{q:'Bir kenarda kaç kare var?',o:[{l:'2',r:['2x2']},{l:'3',r:['3x3','resimli']},{l:'4',r:['4x4']},{l:'5',r:['5x5']},{l:'6 ya da 7',r:['6x6-7x7']},{l:'8 ve üstü',r:['buyuk']}]}},
+   {l:'Çapraz kesikler: köşeler dönüyor',i:ic('cube',{kind:'skewb',l:'B',r:'O'}),n:{q:'Bir yüze bakınca ne görüyorsunuz?',o:[{l:'Ortada kare, köşelerde dört üçgen',i:ic('cube',{kind:'skewb',l:'B',r:'O'}),r:['skewb']},{l:'Dört üçgen, X deseni',i:ic('cube',{kind:'dino',l:'B',r:'Y'}),r:['dino']},{l:'Ortada yaprak, iki köşede parça',i:ic('cube',{kind:'ivy'}),r:['ivy']}]}},
+   {l:'Renk yok, parçalar farklı kalınlıkta',i:ic('cube',{kind:'mirror',t:'S',l:'S',r:'S'}),r:['ayna']},
+   {l:'Yüzlerin ortası delik',i:ic('cube',{kind:'void',l:'B',r:'R'}),r:['void']},
+   {l:'Eğik kesikler, çevirince şekli bozuluyor',i:ic('cube',{kind:'axis'}),r:['axis','fisher','windmill','ghost']},
+   {l:'Üst ve alt katman pasta dilimi gibi',i:ic('cube',{kind:'sq1',l:'R',r:'B'}),r:['square-1']}]}},
+ {l:'Piramit: dört üçgen yüz',i:ic('pyra'),n:{q:'Bir köşedeki en uç parça tek başına dönebiliyor mu?',o:[{l:'Evet, uçlar ayrı dönüyor',r:['pyraminx']},{l:'Hayır; her yüzde 4 parça var',r:['pyramorphix']},{l:'Hayır; çok parça var ve çevirince şekli bozuluyor',r:['mastermorphix']}]}},
+ {l:'12 yüzlü: beşgen yüzler',i:ic('mega'),n:{q:'Beşgen yüzlerin ortasında merkez parçası var mı?',o:[{l:'Evet, her yüzde 11 parça',r:['megaminx']},{l:'Hayır, her yüzde 5 parça',r:['kilominx']}]}},
+ {l:'Başka bir şey',i:ic('x'),r:[]}]};
+let path=[];
+function renderWiz(){ let node=TREE; const crumbs=[]; for(const i of path){ crumbs.push(node.o[i].l); node=node.o[i].n||node.o[i]; }
+  const w=$('#wiz'); let h='';
+  if(path.length) h+=`<div class="crumb"><button type="button" data-back="0">Baştan</button>${crumbs.map((c,i)=>` › <span>${esc(c)}</span>`).join('')}</div>`;
+  if(node.q){ h+=`<h3>${esc(node.q)}</h3><div class="opts">${node.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${o.i||''}<span>${esc(o.l)}</span></button>`).join('')}</div>`; }
+  else { const r=node.r||[]; h+= r.length?`<h3>${r.length>1?'Şunlardan biri olabilir':'Bulmacanız bu'}</h3><div class="res">${r.map(id=>{const p=P.find(x=>x.id===id);return `<a href="#${p.id}">${iconOf(p,56)}<span>${esc(p.n)}<small>${esc(p.aka)}</small></span></a>`;}).join('')}</div>`
+     : `<h3>Bunu henüz tanımıyoruz</h3><p style="color:#545d72">Her bulmacada işe yarayan genel yöntem sizi büyük olasılıkla sonuca götürür.</p><div class="res"><a href="#yontem">${ic('x')}<span>Genel yöntem<small>parçaları tanıma, komütatörler, parite</small></span></a></div>`; }
+  w.innerHTML=h; }
+$('#wiz').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.back!==undefined){ path=[]; } else if(b.dataset.i!==undefined){ path.push(+b.dataset.i); } renderWiz(); });
+
+/* ---------- notasyon çizimi (R hamlesi) ---------- */
+$('#nart').innerHTML=`<svg viewBox="0 0 200 190" aria-label="R hamlesi: sağ katman yukarı döner">${cube({x:100,y:12,s:70,n:3,t:'W',l:'G',r:'R'})}<path d="M150 150 C178 120 184 82 170 46" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/><path d="M158 50 172 38 180 56" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="188" y="110" font-size="22" font-weight="700" fill="currentColor" text-anchor="end">R</text></svg>`;
+
+/* ---------- çözücü ---------- */
+function openSolver(id){ const tab=$('#'+id); document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b===tab))); $('#frame').innerHTML=`<iframe src="${tab.dataset.src}" title="${esc(tab.textContent)}" loading="lazy"></iframe>`; }
+document.querySelector('.tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) openSolver(b.id); });
+$('#loadSolver').addEventListener('click',()=>openSolver(document.querySelector('.tabs [aria-selected=true]').id));
+
+/* ---------- rehber ---------- */
+function renderGuide(id){ const p=P.find(x=>x.id===id), g=G[id]; const steps=g.steps||[];
+  const rel=(g.rel||[]).map(r=>P.find(x=>x.id===r)).filter(Boolean);
+  $('#rehber').innerHTML=`<div class="ghead band"><div class="wrap"><div><a class="back" href="#katalog">← Bütün bulmacalar</a><h2>${esc(p.n)}</h2><p>${g.intro}</p><div class="meta"><span>Zorluk: ${LV[p.d]}</span><span>${esc(g.time)}</span><span>${esc(FAM[p.f])}</span>${p.aka?`<span>Diğer adları: ${esc(p.aka)}</span>`:''}</div></div><div class="gart">${iconOf(p,240)}</div></div></div>
+  <div class="band"><div class="wrap"><nav class="toc" aria-label="Adımlar">${steps.map((s,i)=>`<a href="#${id}" data-step="${i}">${i+1}. ${esc(s.h)}</a>`).join('')}${g.solver?`<a href="#cozuculer" data-solver="${g.solver}">Sanal çözücü</a>`:''}</nav>
+  <div class="steps">${steps.map((s,i)=>`<article class="step" id="st-${i}"><div class="no" aria-hidden="true"></div><div class="body"><h3>${esc(s.h)}</h3>${s.b}</div></article>`).join('')}</div>
+  ${rel.length?`<h3 style="margin:34px 0 12px">Benzer bulmacalar</h3><div class="related">${rel.map(r=>`<a href="#${r.id}">${iconOf(r,30)}${esc(r.n)}</a>`).join('')}</div>`:''}
+  </div></div>`;
+  document.title=p.n+' çözümü · Küpçare'; }
+function route(){ const h=decodeURIComponent(location.hash.slice(1));
+  if(G[h]&&P.some(p=>p.id===h)){ renderGuide(h); document.body.classList.add('guide'); window.scrollTo(0,0); return; }
+  document.body.classList.remove('guide'); document.title='Küpçare';
+  if(h){ const el=document.getElementById(h); if(el) requestAnimationFrame(()=>el.scrollIntoView()); } }
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.cp'); if(c){ const t=c.dataset.a; const done=()=>{c.textContent='Kopyalandı';setTimeout(()=>c.textContent='Kopyala',1400);}; try{ navigator.clipboard.writeText(t).then(done,()=>{c.textContent='Kopyalanamadı';}); }catch(err){ c.textContent='Kopyalanamadı'; } return; }
+  const st=e.target.closest('[data-step]'); if(st){ e.preventDefault(); document.getElementById('st-'+st.dataset.step)?.scrollIntoView({behavior:'smooth'}); return; }
+  const sv=e.target.closest('[data-solver]'); if(sv){ document.body.classList.remove('guide'); setTimeout(()=>openSolver(sv.dataset.solver),0); }
+});
+addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({'Bulmaca':p.n,'Diğer adları':p.aka,'Aile':FAM[p.f],'Zorluk':LV[p.d],'Rehber':'#'+p.id}))));
+
+renderList(); renderWiz(); route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
